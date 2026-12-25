@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6fe4">
+<title>100 Days Consistency Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0b2a5b;--b:#2f6fe4;--s:#8fc1ff;--g:#18a869;--r:#e8465c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--n);min-height:100vh;padding:18px 14px 44px;
+background:linear-gradient(135deg,#fff,#cfe4ff,#6fa8f5,#e6f1ff,#fff,#3f7de0);background-size:400% 400%;animation:shift 20s ease infinite}
+@keyframes shift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){body{animation:none}}
+.wrap{max-width:480px;margin:0 auto}
+.card{background:rgba(255,255,255,.82);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 26px rgba(15,60,140,.16)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:1.65rem;line-height:1.2;text-align:center}
+h1 small{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--b);font-weight:600}
+.who{text-align:center;font-style:italic;color:var(--b);margin-top:4px}
+.script{font-family:'Dancing Script',cursive;font-size:1.35rem;text-align:center}
+.mut{text-align:center;font-size:.8rem;opacity:.75;margin-top:6px}
+label{display:block;font-size:.85rem;font-weight:500;margin:14px 0 5px}
+input{width:100%;padding:12px 14px;border:2px solid #cfe0fb;border-radius:14px;font:inherit;color:var(--n);background:#fff}
+input:focus{outline:none;border-color:var(--b)}
+.btn{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:16px;font:600 1rem Poppins,sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,#5aa0ff,#2f6fe4 55%,#0b2a5b)}
+.btn.ghost{background:#fff;color:var(--n);border:2px solid #cfe0fb;margin-top:10px}
+.err{color:var(--r);font-size:.8rem;margin-top:10px;text-align:center;min-height:1em}
+.bar{height:18px;background:#d8e8ff;border-radius:99px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8fc1ff,#2f6fe4,#0b2a5b);transition:width .9s ease}
+.stat{display:flex;justify-content:space-between;font-size:.8rem;margin-top:7px;font-weight:500}
+.card,.block{position:relative}
+h1{padding:0 18px}
+.quote{font-family:'Dancing Script',cursive;font-size:1.35rem;text-align:center;line-height:1.3;color:#f6c945;background:linear-gradient(135deg,#0b2a5b,#16479a);border-radius:20px;padding:12px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(11,42,91,.3)}
+.quote::before{content:'✦ ';font-size:.8em}.quote::after{content:' ✦';font-size:.8em}
+.dd{position:absolute;width:18px;height:18px;pointer-events:none}
+.dd svg{width:100%;height:100%;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tl{top:8px;left:10px}.tr{top:8px;right:10px}.bl{bottom:8px;left:10px}.br{bottom:8px;right:10px}
+.block .dd{top:0;right:4px;width:22px;height:22px}
+.cd{position:absolute;top:4px;left:5px;width:11px;height:11px}
+.cd svg{width:100%;height:100%;fill:none;stroke:#d9a400;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.day.t .cd svg,.day.x .cd svg{stroke:#fff}
+.block h3{font-size:.85rem;font-weight:600;margin:6px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{position:relative;min-height:64px;border:2px solid #e3b32a;border-radius:14px;background:#fff;color:var(--n);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(30,90,200,.18)}
+.day b{font-size:1rem}
+.day small{font-size:.58rem;opacity:.7}
+.day span{position:absolute;top:2px;right:5px;font-size:.78rem}
+.day.t{background:linear-gradient(135deg,#2fd08e,#12945c);color:#fff}
+.day.x{background:linear-gradient(135deg,#ff8796,#e0364e);color:#fff}
+.day.ms{box-shadow:0 0 0 3px #fff,0 0 0 5px #e3b32a,0 4px 12px rgba(30,90,200,.3)}
+.day.future{opacity:.5}
+.bq{font-family:'Dancing Script',cursive;font-size:1.2rem;text-align:center;margin:14px auto 22px;width:fit-content;max-width:100%;color:#f6c945;background:linear-gradient(135deg,#0b2a5b,#16479a);border-radius:20px;padding:8px 20px;box-shadow:0 4px 12px rgba(11,42,91,.28)}
+.bq::before{content:'✦ ';font-size:.75em}.bq::after{content:' ✦';font-size:.75em}
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,30,70,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ov.on{display:flex}
+.box{background:#fff;border-radius:24px;padding:22px;max-width:360px;width:100%;text-align:center;max-height:92vh;overflow:auto}
+.box .big{font-size:3rem}
+.box h2{font-family:'Playfair Display',Georgia,serif;margin:6px 0}
+.pair{display:flex;gap:12px;margin-top:16px}
+.pair button{flex:1;padding:16px 6px;border:0;border-radius:16px;font:600 1rem Poppins,sans-serif;color:#fff;cursor:pointer}
+.ok{background:linear-gradient(135deg,#2fd08e,#12945c)}
+.no{background:linear-gradient(135deg,#ff8796,#e0364e)}
+canvas{width:100%;border-radius:14px;margin-top:10px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 18px;border-radius:99px;font-size:.85rem;z-index:30;display:none;max-width:90%;text-align:center}
+.fall{position:fixed;top:-30px;font-size:1.6rem;z-index:40;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- SETUP -->
+<div id="setup" class="card hide">
+  <h1>100 Days<br><small>Consistency Challenge</small></h1>
+  <p class="mut">Pick one habit. Show up for 100 days. Watch yourself win.</p>
+  <label for="inName">Your name</label>
+  <input id="inName" maxlength="24" placeholder="e.g. Dara" autocomplete="off">
+  <label for="inGoal">What will you be consistent with?</label>
+  <input id="inGoal" maxlength="60" placeholder="e.g. Posting daily on Instagram" autocomplete="off">
+  <label for="inDate">Start date</label>
+  <input id="inDate" type="date">
+  <p class="err" id="err"></p>
+  <button class="btn" id="go">Start my 100 days</button>
+</div>
+
+<!-- TRACKER -->
+<div id="main" class="hide">
+  <div class="card" id="head">
+    <h1><span id="nm"></span> <small>vs</small> 100 Days</h1>
+    <p class="who">Who will win?</p>
+    <p class="script" id="goal" style="margin-top:10px"></p>
+    <p class="mut" id="range"></p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="stat"><span id="done"></span><span id="miss"></span></div>
+  </div>
+  <p class="quote" id="qod"></p>
+  <div id="blocks"></div>
+  <button class="btn hide" id="cardBtn">🏆 View my 100-day card</button>
+  <button class="btn ghost" id="reset">Start over</button>
+</div>
+</div>
+
+<!-- DAY PICKER -->
+<div class="ov" id="sheet"><div class="box">
+  <h2 id="sTitle"></h2>
+  <p class="mut" id="sDate"></p>
+  <p style="margin-top:12px">Did you show up today?</p>
+  <div class="pair"><button class="ok" id="bT">✔ Done</button><button class="no" id="bX">✕ Missed</button></div>
+  <button class="btn ghost" id="bC">Cancel</button>
+</div></div>
+
+<!-- MILESTONE / CARD -->
+<div class="ov" id="pop"><div class="box" id="popBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='c100v1', S=null;
+function $(id){return document.getElementById(id)}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function D(i){var p=S.start.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]+i)}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function pad(n){return n<10?'0'+n:n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fs(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function fl(d){return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
+
+var Q=["Small steps every day add up to big wins 💙","You don't have to be perfect, just consistent ✨","Future you is already proud of you 🌟","Show up today. That's the whole secret 🦋","Discipline is a love letter to your future self 💌","One more tick, one more win 🏆","Slow progress is still progress 🐢💙","You're becoming the person you promised to be 🌷","Consistency beats motivation, every single time 🔥","Look at you, doing the thing! 👏","Your only competition is who you were yesterday 🌊","Keep going, greatness loves a steady heart 🕊️"];
+var BQ=["Every great journey starts with one tick ✔","Building the habit, brick by brick 🧱","You're finding your rhythm 🎶","Halfway is closer than you think 🌤️","Look how far you've come 🌈","The finish line is waving at you 🏁","You make this look easy 😌","Almost there. Don't slow down now 💨","Your future self is cheering 📣","The last stretch. Finish like a champ 👑"];
+var MS={10:['🎉','Spoil yourself today, you earn it!'],20:['🥳','Spoil yourself today, you earn it!'],30:['🎊','Spoil yourself today, you earn it!'],40:['💃','Spoil yourself today, you earn it!'],50:['🍰','Spoil yourself today, you earn it! Halfway there!'],60:['🌟','Look at you, still showing up. Proud of you!'],70:['🚀','Seventy days of proof that you keep your word.'],80:['💎','Eighty days strong. Nothing can stop you now.'],90:['🔥','Just 10 days to go. Finish what you started!']};
+
+var DO=['<path d="M12 3l2.4 5.6 6 .6-4.5 4 1.4 5.9L12 16l-5.3 3.1 1.4-5.9-4.5-4 6-.6z"/>','<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>','<path d="M12 2v7M12 15v7M2 12h7M15 12h7M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/>','<path d="M3 15c0-7 9-7 9 0s9 7 9 0"/>','<circle cx="12" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="12" cy="12" r="2"/>','<path d="M7 19a4 4 0 010-8 5 5 0 019-1 4 4 0 011 9z"/>'];
+function dd(k,pos){var e=document.createElement('span');e.className='dd '+pos;e.innerHTML='<svg viewBox="0 0 24 24" stroke="'+(k%2?'#d9a400':'#2f6fe4')+'">'+DO[k%DO.length]+'</svg>';return e}
+function deco(el,l){for(var i=0;i<l.length;i++)el.appendChild(dd(l[i][1],l[i][0]))}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2400)}
+function burst(list){for(var k=0;k<26;k++){var s=document.createElement('span');s.className='fall';s.textContent=list[k%list.length];s.style.left=Math.random()*95+'%';s.style.animationDelay=Math.random()*0.8+'s';document.body.appendChild(s);(function(x){setTimeout(function(){x.remove()},4200)})(s)}}
+
+function counts(){var t=0,x=0;for(var k in S.days){if(S.days[k]==='t')t++;else x++}return{t:t,x:x}}
+
+function render(){
+  if(!S){$('main').className='hide';$('setup').className='card';$('inDate').value=iso(today());return}
+  $('setup').className='card hide';$('main').className='';
+  $('nm').textContent=S.name;
+  $('goal').textContent='Consistent with: '+S.goal;
+  $('range').textContent=fl(D(0))+'  to  '+fl(D(99));
+  var c=counts();
+  $('fill').style.width=c.t+'%';
+  $('done').textContent=c.t+' / 100 days done';
+  $('miss').textContent=c.x+' missed';
+  $('qod').textContent=Q[c.t%Q.length];
+  var now=today(),h='';
+  for(var b=0;b<10;b++){
+    h+='<div class="block">'+dd(b,'').outerHTML+'<h3>Days '+(b*10+1)+' to '+(b*10+10)+'</h3><div class="grid">';
+    for(var j=0;j<10;j++){
+      var i=b*10+j,st=S.days[i]||'',ms=(i+1)%10===0,fut=D(i)>now;
+      h+='<button class="day '+st+(ms?' ms':'')+(fut?' future':'')+'" data-i="'+i+'" aria-label="Day '+(i+1)+'"><i class="cd"><svg viewBox="0 0 24 24">'+DO[i%DO.length]+'</svg></i><b>'+(i+1)+'</b><small>'+fs(D(i))+'</small><span>'+(st==='t'?'✔':st==='x'?'✕':ms?'⭐':'')+'</span></button>';
+    }
+    h+='</div><p class="bq">'+BQ[b]+'</p></div>';
+  }
+  $('blocks').innerHTML=h;
+  $('cardBtn').className=S.days[99]==='t'?'btn':'btn hide';
+}
+
+var cur=-1;
+$('blocks').onclick=function(e){
+  var b=e.target.closest?e.target.closest('.day'):null;if(!b)return;
+  var i=+b.getAttribute('data-i');
+  if(S.days[i]==='t'){toast('Locked in 💙 Ticked days are permanent');return}
+  if(D(i)>today()){toast('This day has not arrived yet ⏳');return}
+  cur=i;$('sTitle').textContent='Day '+(i+1);$('sDate').textContent=fl(D(i));$('sheet').className='ov on';
+};
+$('bC').onclick=function(){$('sheet').className='ov'};
+$('bT').onclick=function(){mark('t')};
+$('bX').onclick=function(){mark('x')};
+function mark(v){
+  S.days[cur]=v;save();$('sheet').className='ov';render();
+  if(v==='x'){toast('Logged. Tomorrow is a fresh start 💙');return}
+  var n=cur+1;
+  if(n===100){showCard(true)}
+  else if(MS[n]){milestone(n)}
+  else{toast('Day '+n+' locked in ✔')}
+}
+function milestone(n){
+  var m=MS[n];burst([m[0],'💙','✨']);
+  $('popBox').innerHTML='<div class="big">'+m[0]+'</div><h2>Day '+n+' complete!</h2><p class="quote" style="margin-top:8px">'+m[1]+'</p><button class="btn" id="pc">Keep going</button>';
+  $('pop').className='ov on';$('pc').onclick=function(){$('pop').className='ov'};
+}
+
+function wrap(c,text,x,y,w,lh){var words=text.split(' '),line='';for(var k=0;k<words.length;k++){var t=line+words[k]+' ';if(c.measureText(t).width>w&&line){c.fillText(line.trim(),x,y);line=words[k]+' ';y+=lh}else line=t}c.fillText(line.trim(),x,y);return y}
+function drawCard(){
+  var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var c=cv.getContext('2d');
+  var g=c.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#ffffff');g.addColorStop(.35,'#b9d8ff');g.addColorStop(.7,'#4a86e8');g.addColorStop(1,'#0b2a5b');
+  c.fillStyle=g;c.fillRect(0,0,1080,1350);
+  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(100,60);c.arcTo(980,60,980,1290,50);c.arcTo(980,1290,100,1290,50);c.arcTo(100,1290,100,60,50);c.arcTo(100,60,980,60,50);c.fill();
+  c.textAlign='center';c.fillStyle='#0b2a5b';
+  c.font='120px serif';c.fillText('🏆',540,260);
+  c.font='700 150px "Playfair Display",Georgia,serif';c.fillText('100',540,440);
+  c.font='600 64px "Dancing Script",cursive';c.fillStyle='#2f6fe4';c.fillText('days of consistency',540,520);
+  c.fillStyle='#0b2a5b';c.font='500 46px Poppins,Arial,sans-serif';
+  var y=wrap(c,'I am proud of myself for completing a 100 days consistency challenge, despite the hitches. Cheers to greater goals!',540,650,700,66);
+  c.font='600 80px "Dancing Script",cursive';c.fillStyle='#2f6fe4';c.fillText(S.name,540,y+130);
+  c.font='400 32px Poppins,Arial,sans-serif';c.fillStyle='#0b2a5b';
+  c.fillText(S.goal,540,y+190);
+  c.fillText(fs(D(0))+' '+D(0).getFullYear()+'  to  '+fs(D(99))+' '+D(99).getFullYear(),540,y+240);
+  c.font='60px serif';c.fillText('💙 ✨ 🎉 ✨ 💙',540,1200);
+  return cv;
+}
+function showCard(first){
+  if(first)burst(['🎉','🏆','💙','✨','🥳']);
+  var go=function(){
+    var cv=drawCard();
+    $('popBox').innerHTML='<h2>You did it, '+'<span id="pn"></span>! 🏆</h2><p class="mut">100 days. Download your card and share it.</p>';
+    $('pn').textContent=S.name;cv.id='cardCv';$('popBox').appendChild(cv);
+    var d=document.createElement('button');d.className='btn';d.textContent='Download my card';
+    d.onclick=function(){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='my-100-days-card.png';document.body.appendChild(a);a.click();a.remove()})};
+    var cl=document.createElement('button');cl.className='btn ghost';cl.textContent='Close';cl.onclick=function(){$('pop').className='ov'};
+    $('popBox').appendChild(d);$('popBox').appendChild(cl);$('pop').className='ov on';
+  };
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go)}else go();
+}
+$('cardBtn').onclick=function(){showCard(false)};
+
+$('go').onclick=function(){
+  var n=$('inName').value.trim(),g=$('inGoal').value.trim(),d=$('inDate').value;
+  if(!n||!g||!d){$('err').textContent='Please fill in your name, your habit and a start date.';return}
+  S={name:n,goal:g,start:d,days:{}};save();render();window.scrollTo(0,0);
+};
+var armed=false;
+$('reset').onclick=function(){
+  if(!armed){armed=true;$('reset').textContent='Tap again to erase everything and restart';setTimeout(function(){armed=false;$('reset').textContent='Start over'},4000);return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=null;armed=false;$('reset').textContent='Start over';render();
+};
+deco($('setup'),[['tl',0],['tr',2]]);deco($('head'),[['tl',1],['tr',2]]);
+S=load();render();
+</script>
+</body>
+</html>
